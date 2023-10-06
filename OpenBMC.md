@@ -213,3 +213,15 @@ recipes-phosphor/ipmi/phosphor-ipmi-config/channel_config.json
 }
 ```
 </details>
+
+### IPMB
+* https://blog.csdn.net/MTzhang_22/article/details/118655733  
+```
+ME_CMD_RECOVER="1 0x2e 0 0xdf 4 0x57 0x01 0x00 0x01
+busctl call xyz.openbmc_project.Ipmi.Channel.Ipmb \
+            /xyz/openbmc_project/Ipmi/Channel/Ipmb \
+            org.openbmc.Ipmb \
+            sendRequest \
+            $ME_CMD_RECOVER
+```
+
