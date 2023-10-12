@@ -1,5 +1,86 @@
 # OpenBMC
 
+
+## D-Bus and Object Mapper
+
+<details>
+<summary> D-Bus </summary>
+* **Service**: a daemon attached to dbus  
+  `busctl tree xyz.openbmc_project.PSUDiscreteSensor`
+* **Object path**: 
+  ```
+  $ busctl tree xyz.openbmc_project.PSUDiscreteSensor
+  `-/xyz
+    `-/xyz/openbmc_project
+      `-/xyz/openbmc_project/State
+        `-/xyz/openbmc_project/State/Decorator
+          |-/xyz/openbmc_project/State/Decorator/psu1_AC_Lost
+          |-/xyz/openbmc_project/State/Decorator/psu1_PWR_Detect
+          |-/xyz/openbmc_project/State/Decorator/psu1_Presence
+          |-/xyz/openbmc_project/State/Decorator/psu2_AC_Lost
+          |-/xyz/openbmc_project/State/Decorator/psu2_PWR_Detect
+          `-/xyz/openbmc_project/State/Decorator/psu2_Presence
+  ```
+* **Interface**:
+  * property
+  * method
+  * signal
+  ```
+  $ busctl introspect xyz.openbmc_project.PSUDiscreteSensor /xyz/openbmc_project/State/Decorator/psu1_AC_Lost
+  NAME                                                  TYPE      SIGNATURE RESULT/VALUE FLAGS
+  org.freedesktop.DBus.Introspectable                   interface -         -            -
+  .Introspect                                           method    -         s            -
+  org.freedesktop.DBus.Peer                             interface -         -            -
+  .GetMachineId                                         method    -         s            -
+  .Ping                                                 method    -         -            -
+  org.freedesktop.DBus.Properties                       interface -         -            -
+  .Get                                                  method    ss        v            -
+  .GetAll                                               method    s         a{sv}        -
+  .Set                                                  method    ssv       -            -
+  .PropertiesChanged                                    signal    sa{sv}as  -            -
+  xyz.openbmc_project.State.Decorator.OperationalStatus interface -         -            -
+  .Present                                              property  b         false        emits-change
+  ```
+</details>
+
+### Object Mapper
+This contains the mapper, which assists in finding things on D-Bus.
+
+**GetObject**
+This will find out the specific service and its interface of Object Path.
+
+```
+$ dbus-send --system --print-reply \
+--dest=xyz.openbmc_project.ObjectMapper \
+/xyz/openbmc_project/object_mapper \
+xyz.openbmc_project.ObjectMapper.GetObject \
+string:"/xyz/openbmc_project/sensors/temperature/blueplate_temp1" array:string:
+
+method return time=1697053762.259109 sender=:1.21 -> destination=:1.17922 serial=4608 reply_serial=2
+   array [
+      dict entry(
+         string "xyz.openbmc_project.Hwmon-5a446562b1a2e55ef11da905907088a187a66b71eb7a1f29187594c05bb8fd9a.Hwmon1"
+         array [
+            string "org.freedesktop.DBus.Introspectable"
+            string "org.freedesktop.DBus.Peer"
+            string "org.freedesktop.DBus.Properties"
+            string "xyz.openbmc_project.Sensor.Threshold.Critical"
+            string "xyz.openbmc_project.Sensor.Threshold.Warning"
+            string "xyz.openbmc_project.Sensor.Value"
+            string "xyz.openbmc_project.State.Decorator.OperationalStatus"
+         ]
+      )
+      dict entry(
+         string "xyz.openbmc_project.ObjectMapper"
+         array [
+            string "org.freedesktop.DBus.Introspectable"
+            string "org.freedesktop.DBus.Peer"
+            string "org.freedesktop.DBus.Properties"
+         ]
+      )
+   ]
+```
+
 ## [Phosphor Inventory Manager](https://github.com/openbmc/phosphor-inventory-manager/blob/master/README.md#phosphor-inventory-manager-pim)
 ACI does not use entity manager, but using PIM.
 
