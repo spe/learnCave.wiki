@@ -1,5 +1,40 @@
 # OpenBMC
 
+## [Phosphor Inventory Manager](https://github.com/openbmc/phosphor-inventory-manager/blob/master/README.md#phosphor-inventory-manager-pim)
+ACI does not use entity manager, but using PIM.
+
+We cannot build Entity-manager and PIM at the same time because we will get errors.
+
+Notice 2: Entify-manager provide a Notify method just like PIM but which is not work for now.(ref:[Add xyz.openbmc_project.Inventory.Manager](https://github.com/openbmc/entity-manager/commit/fd1264a1b97b6395676751b6895558040e2c70af#diff-90a8e7d42c7a710d710ba5986fc83f92))
+
+Use case example PIM:
+```bash
+$ busctl introspect xyz.openbmc_project.Inventory.Manager /xyz/openbmc_project/inventory/system/chassis/motherboard
+NAME                                          TYPE      SIGNATURE RESULT/VALUE                             FLAGS
+xyz.openbmc_project.Inventory.Decorator.Asset interface -         -                                        -
+.BuildDate                                    property  s         "20180409"                               emits-change writable
+.Manufacturer                                 property  s         "BoardManufacturer"                      emits-change writable
+.Model                                        property  s         "AST2600EVB"                             emits-change writable
+.PartNumber                                   property  s         "PN0004"                                 emits-change writable
+.SerialNumber                                 property  s         "SN0004"                                 emits-change writable
+.SparePartNumber                              property  s         ""                                       emits-change writable
+.SubModel                                     property  s         ""                                       emits-change writable
+```
+
+We can add some properties in D-Bus by PIM by following use cases:
+* Build time:
+  * PIM will load YAML file to generate files to support different events and D-Bus interfaces.
+    * How to configure
+      * add a bb and YAML
+* Initial time:
+  Load the files from `/var/lib/phosphor-inventory-manager/` to populate events/properties on D-Bus.
+* Running time:
+  support D-Bus Notify method or D-Bus signals to create/update D-Bus interface and backup to file with Json format.
+  Notice: PIM won't do any things if application update D-Bus property directly
+
+
+
+
 # Yocto
 
 <details>
