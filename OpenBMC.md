@@ -2,7 +2,8 @@
 
 # Yocto
 
-## devtool
+<details>
+<summary> devtool </summary>
 
 ### To create a local copy of recipe's code and build with it:
 `devtool modify <recipe>`  
@@ -23,7 +24,7 @@
 `add to  meta-amd/recipes-phosphor/ipmi/phosphor-ipmi-host_%.bbappend`  
 `devtool reset phosphor-ipmi-host`  
 
-
+</details>
 
 
 ## IPMI
