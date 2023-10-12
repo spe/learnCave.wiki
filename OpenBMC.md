@@ -27,10 +27,10 @@ We can add some properties in D-Bus by PIM by following use cases:
     * How to configure
       * add a bb and YAML
 * Initial time:
-  Load the files from `/var/lib/phosphor-inventory-manager/` to populate events/properties on D-Bus.
+  * Load the files from `/var/lib/phosphor-inventory-manager/` to populate events/properties on D-Bus.
 * Running time:
-  support D-Bus Notify method or D-Bus signals to create/update D-Bus interface and backup to file with Json format.
-  Notice: PIM won't do any things if application update D-Bus property directly
+  * support D-Bus Notify method or D-Bus signals to create/update D-Bus interface and backup to file with Json format.
+  * Notice: PIM won't do any things if application update D-Bus property directly
 
 
 
