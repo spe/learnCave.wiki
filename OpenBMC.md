@@ -116,35 +116,6 @@ We can add some properties in D-Bus by PIM by following use cases:
 
 
 
-
-
-# Yocto
-
-<details>
-<summary> devtool </summary>
-
-### To create a local copy of recipe's code and build with it:
-`devtool modify <recipe>`  
-`cd build/workspace/sources/<recipe>`  # And make changes  
-`bitbake obmc-phosphor-image`  # Build with local changes  
-
-### After development finished, reset the recipe to ignore local changes:
-`devtool reset <recipe>`
-
-### Example for using devtool
-`devtool modify phosphor-ipmi-host`  
-`cd workspace/sources/phosphor-ipmi-host`  
-<modify code>  
-`git commit -m "update"`  
-`git format-patch -n HEAD~`  
-#### Generate 0001-add-self-test.patch  
-`cp 0001-udpate.patch ../../../../../meta-amd/recipes-phosphor/ipmi/phosphor-ipmi-host/`  
-`add to  meta-amd/recipes-phosphor/ipmi/phosphor-ipmi-host_%.bbappend`  
-`devtool reset phosphor-ipmi-host`  
-
-</details>
-
-
 ## IPMI
 
 <details>
@@ -343,4 +314,44 @@ busctl call xyz.openbmc_project.Ipmi.Channel.Ipmb \
             sendRequest \
             $ME_CMD_RECOVER
 ```
+
+### FRU
+
+#### Configuration
+
+* `phosphor-ipmi-fru_git.bb`
+  * IPMI FRU mapping to D-Bus 
+  * Extra properties mapping to D-Bus
+* `phosphor-ipmi-host_git.bb`
+  * D-Bus mapping to IPMI FRU
+
+
+
+
+# Yocto
+
+<details>
+<summary> devtool </summary>
+
+### To create a local copy of recipe's code and build with it:
+`devtool modify <recipe>`  
+`cd build/workspace/sources/<recipe>`  # And make changes  
+`bitbake obmc-phosphor-image`  # Build with local changes  
+
+### After development finished, reset the recipe to ignore local changes:
+`devtool reset <recipe>`
+
+### Example for using devtool
+`devtool modify phosphor-ipmi-host`  
+`cd workspace/sources/phosphor-ipmi-host`  
+<modify code>  
+`git commit -m "update"`  
+`git format-patch -n HEAD~`  
+#### Generate 0001-add-self-test.patch  
+`cp 0001-udpate.patch ../../../../../meta-amd/recipes-phosphor/ipmi/phosphor-ipmi-host/`  
+`add to  meta-amd/recipes-phosphor/ipmi/phosphor-ipmi-host_%.bbappend`  
+`devtool reset phosphor-ipmi-host`  
+
+</details>
+
 
