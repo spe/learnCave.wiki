@@ -54,7 +54,7 @@ $ dbus-send --system --print-reply \
 --dest=xyz.openbmc_project.ObjectMapper \
 /xyz/openbmc_project/object_mapper \
 xyz.openbmc_project.ObjectMapper.GetObject \
-string:"/xyz/openbmc_project/sensors/temperature/blueplate_temp1" array:string:
+string:"/xyz/openbmc_project/sensors/temperature/testing_temp1" array:string:
 
 method return time=1697053762.259109 sender=:1.21 -> destination=:1.17922 serial=4608 reply_serial=2
    array [
